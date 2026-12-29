@@ -61,7 +61,7 @@
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-2 text-xs bg-slate-800/90 border border-slate-700 px-3.5 py-2 rounded-xl">
           <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-          <span id="header-limits-banner" class="text-slate-200 leading-snug">Limits <strong class="text-white">$17–$117 USD</strong> · Fees: <strong class="text-emerald-400">9.99%</strong> USD→ZAR · <strong class="text-emerald-400">5.99%</strong> ZAR→USD</span>
+          <span id="header-limits-banner" class="text-slate-200 leading-snug">Limits <strong class="text-white">$17–$117 USD</strong> · Fees: <strong class="text-emerald-400">10.99%</strong> USD→ZAR · <strong class="text-emerald-400">7.99%</strong> ZAR→USD</span>
         </div>
         <button id="open-admin-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl transition cursor-pointer shrink-0" title="Administrator settings">
           <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
@@ -209,7 +209,7 @@
             <span id="summary-gross-zar" class="font-semibold text-slate-900">R 0</span>
           </div>
           <div class="flex items-center justify-between text-rose-600">
-            <span id="summary-fee-label">Service Fee (9.99% on ZAR)</span>
+            <span id="summary-fee-label">Service Fee (10.99% on ZAR)</span>
             <span id="summary-fee-zar" class="font-semibold">- R 0</span>
           </div>
           <div class="border-t border-slate-200 pt-2.5 flex items-center justify-between">
@@ -223,7 +223,7 @@
           <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50/70 cursor-pointer transition">
             <input id="accept-checkbox" type="checkbox" disabled class="mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 disabled:opacity-50 cursor-pointer" />
             <span id="accept-terms-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">9.99% service fee</strong> deducted from the ZAR amount, and the final net ZAR payout shown above.
+              <strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">10.99% service fee</strong> deducted from the ZAR amount, and the final net ZAR payout shown above.
             </span>
           </label>
 
@@ -247,7 +247,7 @@
           </div>
           <div class="text-emerald-400 hidden sm:block">→</div>
           <div>
-            <span id="recap-fee-label" class="text-emerald-800 text-xs block">Fee (9.99%)</span>
+            <span id="recap-fee-label" class="text-emerald-800 text-xs block">Fee (10.99%)</span>
             <span id="recap-fee" class="font-semibold text-emerald-900">R 0</span>
           </div>
           <div class="text-emerald-400 hidden sm:block">→</div>
@@ -418,8 +418,8 @@
       const SKRILL_EMAIL = 'sefuthiezaeasefuthi@gmail.com';
       const MERCHANT_MPESA_NUMBER = '59574408';
       const MERCHANT_MPESA_NAME = 'SEFUTHI SEFUTHI';
-      const BASE_FEE_RATE = 0.0999;
-      const ZAR_TO_USD_FEE_RATE = 0.0599;
+      const BASE_FEE_RATE = 0.1099;
+      const ZAR_TO_USD_FEE_RATE = 0.0799;
       const FALLBACK_RATE = 17.57245;
       const MIN_USD = 17;
       const DEFAULT_MAX_USD = 117;
@@ -455,7 +455,7 @@
         usdAmount: 0,
         zarAmount: 0,
         grossZar: 0,
-        feeRate: 0.0999,
+        feeRate: 0.1099,
         withdrawMaxUsd: initialLimits.withdrawMaxUsd,
         depositMaxUsd: initialLimits.depositMaxUsd,
         feeZar: 0,
@@ -659,7 +659,7 @@
         const limitsHtml = (wMax === dMax)
           ? 'Limits <strong class="text-white">$' + formatUsdLimit(MIN_USD) + '–$' + formatUsdLimit(wMax) + ' USD</strong>'
           : 'Withdraw max <strong class="text-white">$' + formatUsdLimit(wMax) + '</strong> · Deposit max <strong class="text-white">$' + formatUsdLimit(dMax) + '</strong>';
-        banner.innerHTML = limitsHtml + ' · Fees: <strong class="text-emerald-400">9.99%</strong> USD→ZAR · <strong class="text-emerald-400">5.99%</strong> ZAR→USD';
+        banner.innerHTML = limitsHtml + ' · Fees: <strong class="text-emerald-400">10.99%</strong> USD→ZAR · <strong class="text-emerald-400">7.99%</strong> ZAR→USD';
       }
 
       function isAmountInRange(val) {
@@ -710,9 +710,9 @@
           if (limText) limText.innerHTML = 'Limits: <strong>Min $' + formatCurrency(MIN_USD) + ' USD</strong> · <strong>Max $' + formatCurrency(wMax) + ' USD</strong>';
           usdRangeError.textContent = 'Amount must be between $' + formatCurrency(MIN_USD) + ' and $' + formatCurrency(wMax) + ' USD.';
           if (grossLabel) grossLabel.textContent = 'Converted Amount (Gross ZAR)';
-          if (feeLabel) feeLabel.textContent = 'Service Fee (9.99% on ZAR)';
+          if (feeLabel) feeLabel.textContent = 'Service Fee (10.99% on ZAR)';
           if (netLabel) netLabel.textContent = 'You Receive (Net ZAR via M-Pesa)';
-          if (termsText) termsText.innerHTML = '<strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">9.99% service fee</strong> deducted from the ZAR amount, and the final net ZAR payout shown above.';
+          if (termsText) termsText.innerHTML = '<strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">10.99% service fee</strong> deducted from the ZAR amount, and the final net ZAR payout shown above.';
         } else {
           const lim = getZarLimits();
           const dMax = getDepositMaxUsd();
@@ -725,9 +725,9 @@
           if (limText) limText.innerHTML = 'Limits: <strong>Min R ' + formatZar(lim.min) + ' ZAR</strong> · <strong>Max R ' + formatZar(lim.max) + ' ZAR</strong> <span class="text-slate-400">($' + formatUsdLimit(MIN_USD) + '–$' + formatUsdLimit(dMax) + ' equiv.)</span>';
           usdRangeError.textContent = 'Amount must be between R ' + formatZar(lim.min) + ' and R ' + formatZar(lim.max) + ' ZAR.';
           if (grossLabel) grossLabel.textContent = 'Converted Amount (Gross USD)';
-          if (feeLabel) feeLabel.textContent = 'Service Fee (5.99% on USD)';
+          if (feeLabel) feeLabel.textContent = 'Service Fee (7.99% on USD)';
           if (netLabel) netLabel.textContent = 'You Receive (Net USD via Skrill)';
-          if (termsText) termsText.innerHTML = '<strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">5.99% service fee</strong> deducted from the USD amount, and the final net USD payout shown above.';
+          if (termsText) termsText.innerHTML = '<strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">7.99% service fee</strong> deducted from the USD amount, and the final net USD payout shown above.';
         }
 
         // Rebuild quick presets dynamically within current max limits
