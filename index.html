@@ -58,9 +58,15 @@
           <p id="header-subtitle" class="text-xs text-slate-400">Skrill (USD) ↔ M-Pesa (ZAR)</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 text-xs bg-slate-800/90 border border-slate-700 px-3.5 py-2 rounded-xl">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-        <span class="text-slate-200 leading-snug">Limits <strong class="text-white">$17–$117 USD</strong> · Fees: <strong class="text-emerald-400">11.99%</strong> USD→ZAR · <strong class="text-emerald-400">9.99%</strong> ZAR→USD</span>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 text-xs bg-slate-800/90 border border-slate-700 px-3.5 py-2 rounded-xl">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="header-limits-banner" class="text-slate-200 leading-snug">Limits <strong class="text-white">$17–$117 USD</strong> · Fees: <strong class="text-emerald-400">9.99%</strong> USD→ZAR · <strong class="text-emerald-400">5.99%</strong> ZAR→USD</span>
+        </div>
+        <button id="open-admin-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl transition cursor-pointer shrink-0" title="Administrator settings">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Admin</span>
+        </button>
       </div>
     </div>
   </header>
@@ -142,10 +148,10 @@
         <!-- Direction Switcher -->
         <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200/80">
           <button id="dir-usd-to-zar" type="button" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-emerald-600 text-white shadow-sm">
-            Skrill (USD) → M-Pesa (ZAR)
+            Withdraw Skrill
           </button>
           <button id="dir-zar-to-usd" type="button" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">
-            M-Pesa (ZAR) → Skrill (USD)
+            Deposit Skrill
           </button>
         </div>
 
@@ -203,7 +209,7 @@
             <span id="summary-gross-zar" class="font-semibold text-slate-900">R 0</span>
           </div>
           <div class="flex items-center justify-between text-rose-600">
-            <span id="summary-fee-label">Service Fee (11.99% on ZAR)</span>
+            <span id="summary-fee-label">Service Fee (9.99% on ZAR)</span>
             <span id="summary-fee-zar" class="font-semibold">- R 0</span>
           </div>
           <div class="border-t border-slate-200 pt-2.5 flex items-center justify-between">
@@ -217,7 +223,7 @@
           <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50/70 cursor-pointer transition">
             <input id="accept-checkbox" type="checkbox" disabled class="mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 disabled:opacity-50 cursor-pointer" />
             <span id="accept-terms-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">11.99% service fee</strong> deducted from the ZAR amount, and the final net ZAR payout shown above.
+              <strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">9.99% service fee</strong> deducted from the ZAR amount, and the final net ZAR payout shown above.
             </span>
           </label>
 
@@ -241,7 +247,7 @@
           </div>
           <div class="text-emerald-400 hidden sm:block">→</div>
           <div>
-            <span id="recap-fee-label" class="text-emerald-800 text-xs block">Fee (11.99%)</span>
+            <span id="recap-fee-label" class="text-emerald-800 text-xs block">Fee (9.99%)</span>
             <span id="recap-fee" class="font-semibold text-emerald-900">R 0</span>
           </div>
           <div class="text-emerald-400 hidden sm:block">→</div>
@@ -264,7 +270,7 @@
             <span id="merchant-pay-title">Send USD Payment To Skrill</span>
           </div>
           <p class="text-base sm:text-lg font-bold tracking-tight select-all" id="skrill-email-display">sefuthiezaeasefuthi@gmail.com</p>
-          <p class="text-xs text-slate-400" id="merchant-pay-note">Include your Invoice Number from the downloaded JPG in your Skrill payment note.</p>
+          <p class="text-xs text-slate-400" id="merchant-pay-note">Send your USD payment to this Skrill account.</p>
         </div>
         <button id="copy-skrill-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition cursor-pointer">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -321,11 +327,19 @@
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
             <span>Invoice <span id="downloaded-inv-number" class="font-mono"></span> JPG downloaded!</span>
           </div>
-          <p class="text-xs text-emerald-800 leading-relaxed">
-            Attach the downloaded JPG image and your proof of payment on WhatsApp to complete your order.
+          <p id="download-confirmation-note" class="text-xs text-emerald-800 leading-relaxed">
+            Tap <strong>Share JPG to WhatsApp</strong> to attach the invoice directly on supported phones, or use <strong>Copy Invoice Image</strong> and paste it in WhatsApp (or attach the downloaded JPG file).
           </p>
           <div class="flex flex-wrap gap-2">
-            <a href="https://wa.me/26659574408?text=Here%20is%20the%20invoice" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+            <button id="share-invoice-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>Share JPG to WhatsApp</span>
+            </button>
+            <button id="copy-invoice-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 border border-emerald-300 text-emerald-900 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Invoice Image</span>
+            </button>
+            <a id="confirm-whatsapp-link" href="https://wa.me/26659574408?text=Here%20is%20the%20invoice" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
               <span>Open WhatsApp (+266 5957 4408)</span>
             </a>
@@ -343,17 +357,93 @@
 
   </main>
 
+  <!-- Admin Limits Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-slate-900 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Administrator Settings</h2>
+            <p class="text-xs text-slate-500">Manage max deposit &amp; withdrawal limits</p>
+          </div>
+        </div>
+        <button id="close-admin-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer" aria-label="Close admin panel">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Password Gate -->
+      <div id="admin-auth-section" class="space-y-3">
+        <div>
+          <label for="admin-password-input" class="block text-xs font-semibold text-slate-700 mb-1">Administrator Password</label>
+          <input id="admin-password-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          <p id="admin-auth-error" class="hidden text-xs font-semibold text-rose-600 mt-1">Incorrect administrator password.</p>
+        </div>
+        <button id="admin-unlock-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer">
+          Unlock Settings
+        </button>
+      </div>
+
+      <!-- Limits Editor -->
+      <div id="admin-settings-section" class="hidden space-y-3.5">
+        <div>
+          <label for="admin-withdraw-max-input" class="block text-xs font-semibold text-slate-700 mb-1">Withdraw Skrill Max (USD)</label>
+          <input id="admin-withdraw-max-input" type="number" min="17" step="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+        </div>
+        <div>
+          <label for="admin-deposit-max-input" class="block text-xs font-semibold text-slate-700 mb-1">Deposit Skrill Max (USD equivalent)</label>
+          <input id="admin-deposit-max-input" type="number" min="17" step="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+        </div>
+        <p id="admin-settings-error" class="hidden text-xs font-semibold text-rose-600"></p>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Changes apply immediately on this browser and stay saved across reloads (minimum remains $17.00 USD).
+        </p>
+        <div class="flex gap-2 pt-1">
+          <button id="admin-save-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition cursor-pointer">
+            Save Limits
+          </button>
+          <button id="admin-reset-btn" type="button" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+            Reset $117
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const SKRILL_EMAIL = 'sefuthiezaeasefuthi@gmail.com';
       const MERCHANT_MPESA_NUMBER = '59574408';
       const MERCHANT_MPESA_NAME = 'SEFUTHI SEFUTHI';
-      const BASE_FEE_RATE = 0.1199;
-      const ZAR_TO_USD_FEE_RATE = 0.0999;
+      const BASE_FEE_RATE = 0.0999;
+      const ZAR_TO_USD_FEE_RATE = 0.0599;
       const FALLBACK_RATE = 17.57245;
       const MIN_USD = 17;
-      const MAX_USD = 117;
+      const DEFAULT_MAX_USD = 117;
+      const ADMIN_PASSWORD = '20272028';
+      const LIMITS_STORAGE_KEY = 'skrill_mpesa_max_limits_v1';
       const WHATSAPP_NUMBER = '26659574408';
+
+      function loadSavedLimits() {
+        try {
+          const raw = localStorage.getItem(LIMITS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const wMax = Number(parsed && parsed.withdrawMaxUsd);
+            const dMax = Number(parsed && parsed.depositMaxUsd);
+            return {
+              withdrawMaxUsd: (isFinite(wMax) && wMax >= MIN_USD) ? wMax : DEFAULT_MAX_USD,
+              depositMaxUsd: (isFinite(dMax) && dMax >= MIN_USD) ? dMax : DEFAULT_MAX_USD
+            };
+          }
+        } catch (err) {}
+        return { withdrawMaxUsd: DEFAULT_MAX_USD, depositMaxUsd: DEFAULT_MAX_USD };
+      }
+
+      const initialLimits = loadSavedLimits();
 
       const state = {
         step: 1,
@@ -365,7 +455,9 @@
         usdAmount: 0,
         zarAmount: 0,
         grossZar: 0,
-        feeRate: 0.1199,
+        feeRate: 0.0999,
+        withdrawMaxUsd: initialLimits.withdrawMaxUsd,
+        depositMaxUsd: initialLimits.depositMaxUsd,
         feeZar: 0,
         netZar: 0,
         grossUsd: 0,
@@ -375,7 +467,9 @@
         fullNames: '',
         mpesaPhone: '',
         invoiceNumber: '',
-        invoiceDateStr: ''
+        invoiceDateStr: '',
+        lastInvoiceFile: null,
+        lastInvoiceCanvas: null
       };
 
       // DOM elements
@@ -528,11 +622,23 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      function formatUsdLimit(val) {
+        return Number.isInteger(val) ? String(val) : formatCurrency(val);
+      }
+
+      function getWithdrawMaxUsd() {
+        return (isFinite(state.withdrawMaxUsd) && state.withdrawMaxUsd >= MIN_USD) ? state.withdrawMaxUsd : DEFAULT_MAX_USD;
+      }
+
+      function getDepositMaxUsd() {
+        return (isFinite(state.depositMaxUsd) && state.depositMaxUsd >= MIN_USD) ? state.depositMaxUsd : DEFAULT_MAX_USD;
+      }
+
       function getZarLimits() {
         const rate = state.exchangeRate || FALLBACK_RATE;
         return {
           min: Math.ceil(MIN_USD * rate),
-          max: Math.floor(MAX_USD * rate)
+          max: Math.floor(getDepositMaxUsd() * rate)
         };
       }
 
@@ -541,9 +647,24 @@
         return 'Enter R ' + formatZar(lim.min) + ' - R ' + formatZar(lim.max) + ' ZAR';
       }
 
+      function getUsdPlaceholder() {
+        return 'Enter $' + formatUsdLimit(MIN_USD) + ' - $' + formatUsdLimit(getWithdrawMaxUsd()) + ' USD';
+      }
+
+      function updateHeaderLimitsBanner() {
+        const banner = document.getElementById('header-limits-banner');
+        if (!banner) return;
+        const wMax = getWithdrawMaxUsd();
+        const dMax = getDepositMaxUsd();
+        const limitsHtml = (wMax === dMax)
+          ? 'Limits <strong class="text-white">$' + formatUsdLimit(MIN_USD) + '–$' + formatUsdLimit(wMax) + ' USD</strong>'
+          : 'Withdraw max <strong class="text-white">$' + formatUsdLimit(wMax) + '</strong> · Deposit max <strong class="text-white">$' + formatUsdLimit(dMax) + '</strong>';
+        banner.innerHTML = limitsHtml + ' · Fees: <strong class="text-emerald-400">9.99%</strong> USD→ZAR · <strong class="text-emerald-400">5.99%</strong> ZAR→USD';
+      }
+
       function isAmountInRange(val) {
         if (state.direction === 'usd_to_zar') {
-          return val >= MIN_USD && val <= MAX_USD;
+          return val >= MIN_USD && val <= getWithdrawMaxUsd();
         }
         const lim = getZarLimits();
         return val >= lim.min && val <= lim.max;
@@ -579,37 +700,48 @@
         const termsText = document.getElementById('accept-terms-text');
 
         if (isUsdToZar) {
+          const wMax = getWithdrawMaxUsd();
           if (amtLabel) amtLabel.textContent = 'Amount You Pay (USD via Skrill)';
           if (sym) sym.textContent = '$';
           if (code) code.textContent = 'USD';
           usdInput.min = String(MIN_USD);
-          usdInput.max = String(MAX_USD);
-          if (state.rateRefreshed) usdInput.placeholder = 'Enter $17 - $117 USD';
-          if (limText) limText.innerHTML = 'Limits: <strong>Min $17.00 USD</strong> · <strong>Max $117.00 USD</strong>';
-          usdRangeError.textContent = 'Amount must be between $17.00 and $117.00 USD.';
+          usdInput.max = String(wMax);
+          if (state.rateRefreshed) usdInput.placeholder = getUsdPlaceholder();
+          if (limText) limText.innerHTML = 'Limits: <strong>Min $' + formatCurrency(MIN_USD) + ' USD</strong> · <strong>Max $' + formatCurrency(wMax) + ' USD</strong>';
+          usdRangeError.textContent = 'Amount must be between $' + formatCurrency(MIN_USD) + ' and $' + formatCurrency(wMax) + ' USD.';
           if (grossLabel) grossLabel.textContent = 'Converted Amount (Gross ZAR)';
-          if (feeLabel) feeLabel.textContent = 'Service Fee (11.99% on ZAR)';
+          if (feeLabel) feeLabel.textContent = 'Service Fee (9.99% on ZAR)';
           if (netLabel) netLabel.textContent = 'You Receive (Net ZAR via M-Pesa)';
-          if (termsText) termsText.innerHTML = '<strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">11.99% service fee</strong> deducted from the ZAR amount, and the final net ZAR payout shown above.';
+          if (termsText) termsText.innerHTML = '<strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">9.99% service fee</strong> deducted from the ZAR amount, and the final net ZAR payout shown above.';
         } else {
           const lim = getZarLimits();
+          const dMax = getDepositMaxUsd();
           if (amtLabel) amtLabel.textContent = 'Amount You Pay (ZAR via M-Pesa)';
           if (sym) sym.textContent = 'R';
           if (code) code.textContent = 'ZAR';
           usdInput.min = String(lim.min);
           usdInput.max = String(lim.max);
           if (state.rateRefreshed) usdInput.placeholder = getZarPlaceholder();
-          if (limText) limText.innerHTML = 'Limits: <strong>Min R ' + formatZar(lim.min) + ' ZAR</strong> · <strong>Max R ' + formatZar(lim.max) + ' ZAR</strong> <span class="text-slate-400">($17–$117 equiv.)</span>';
+          if (limText) limText.innerHTML = 'Limits: <strong>Min R ' + formatZar(lim.min) + ' ZAR</strong> · <strong>Max R ' + formatZar(lim.max) + ' ZAR</strong> <span class="text-slate-400">($' + formatUsdLimit(MIN_USD) + '–$' + formatUsdLimit(dMax) + ' equiv.)</span>';
           usdRangeError.textContent = 'Amount must be between R ' + formatZar(lim.min) + ' and R ' + formatZar(lim.max) + ' ZAR.';
           if (grossLabel) grossLabel.textContent = 'Converted Amount (Gross USD)';
-          if (feeLabel) feeLabel.textContent = 'Service Fee (9.99% on USD)';
+          if (feeLabel) feeLabel.textContent = 'Service Fee (5.99% on USD)';
           if (netLabel) netLabel.textContent = 'You Receive (Net USD via Skrill)';
-          if (termsText) termsText.innerHTML = '<strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">9.99% service fee</strong> deducted from the USD amount, and the final net USD payout shown above.';
+          if (termsText) termsText.innerHTML = '<strong class="text-slate-900">I ACCEPT</strong> the live USD/ZAR conversion rate, the <strong id="accept-fee-label">5.99% service fee</strong> deducted from the USD amount, and the final net USD payout shown above.';
         }
 
-        // Rebuild quick presets
+        // Rebuild quick presets dynamically within current max limits
         if (presetContainer) {
-          const presets = isUsdToZar ? [17, 25, 50, 100, 117] : [300, 500, 1000, 1500, 2000];
+          let presets;
+          if (isUsdToZar) {
+            const wMax = getWithdrawMaxUsd();
+            const base = [MIN_USD, 25, 50, 100, wMax].filter(function (v) { return v >= MIN_USD && v <= wMax; });
+            presets = Array.from(new Set(base)).sort(function (a, b) { return a - b; });
+          } else {
+            const lim = getZarLimits();
+            const base = [300, 500, 1000, 1500, 2000, lim.max].filter(function (v) { return v >= lim.min && v <= lim.max; });
+            presets = Array.from(new Set(base)).sort(function (a, b) { return a - b; }).slice(0, 5);
+          }
           const disabledAttr = state.rateRefreshed ? '' : ' disabled';
           let htmlStr = '<span class="text-xs text-slate-500 mr-1">Quick amounts:</span>';
           presets.forEach(function (val) {
@@ -640,7 +772,7 @@
         if (isUsdToZar) {
           if (merchantTitle) merchantTitle.textContent = 'Send USD Payment To Skrill';
           if (merchantAccount) merchantAccount.textContent = SKRILL_EMAIL;
-          if (merchantNote) merchantNote.textContent = 'Include your Invoice Number from the downloaded PDF in your Skrill payment note.';
+          if (merchantNote) merchantNote.textContent = 'Send your USD payment to this Skrill account.';
           if (copyBtnText) copyBtnText.textContent = 'Copy Skrill Email';
           if (formHeading) formHeading.textContent = 'Customer & M-Pesa Payout Details';
           if (formSub) formSub.textContent = 'Enter your details exactly as they appear on your M-Pesa account.';
@@ -676,6 +808,11 @@
         state.acceptedTerms = false;
         mpesaPhoneInput.value = '';
         mpesaPhoneError.classList.add('hidden');
+        state.invoiceNumber = '';
+        state.lastInvoiceFile = null;
+        state.lastInvoiceCanvas = null;
+        const dlConfirmDir = document.getElementById('download-confirmation');
+        if (dlConfirmDir) dlConfirmDir.classList.add('hidden');
         updateDirectionUI();
         recalculateQuote();
       }
@@ -806,7 +943,7 @@
 
         // Unlock USD input and presets
         usdInput.disabled = false;
-        usdInput.placeholder = state.direction === 'usd_to_zar' ? 'Enter $17 - $117 USD' : getZarPlaceholder();
+        usdInput.placeholder = state.direction === 'usd_to_zar' ? getUsdPlaceholder() : getZarPlaceholder();
         usdInput.classList.remove('bg-slate-100');
         usdInput.classList.add('bg-white');
         inputLockPill.innerHTML = '<i data-lucide="unlock" class="w-3 h-3 text-emerald-600"></i> Unlocked';
@@ -908,8 +1045,8 @@
           invFeeZar.textContent = '- R ' + formatZar(state.feeZar);
           invNetZar.textContent = 'R ' + formatZar(state.netZar) + ' ZAR';
           if (invStep1) invStep1.innerHTML = 'Send exactly <strong class="text-slate-900">$' + formatCurrency(state.usdAmount) + ' USD</strong> via <strong>Skrill</strong> to <strong class="text-slate-900">' + SKRILL_EMAIL + '</strong>.';
-          if (invStep2) invStep2.innerHTML = 'Enter Invoice Number <strong class="text-slate-900 font-mono">' + state.invoiceNumber + '</strong> in your Skrill payment reference/note.';
-          if (invStep3) invStep3.innerHTML = 'Once confirmed, <strong class="text-emerald-700">R ' + formatZar(state.netZar) + ' ZAR</strong> will be disbursed to M-Pesa number <strong class="text-slate-900">' + state.mpesaPhone + '</strong>.';
+          if (invStep2) invStep2.innerHTML = 'Once confirmed, <strong class="text-emerald-700">R ' + formatZar(state.netZar) + ' ZAR</strong> will be disbursed to M-Pesa number <strong class="text-slate-900">' + state.mpesaPhone + '</strong>.';
+          if (invStep3) invStep3.innerHTML = '';
         } else {
           if (invTitle) invTitle.textContent = 'ZAR → USD Currency Exchange';
           if (invSub) invSub.textContent = 'M-Pesa (ZAR) Settlement to Skrill (USD) Payout';
@@ -931,8 +1068,8 @@
           invFeeZar.textContent = '- $' + formatCurrency(state.feeUsd) + ' USD';
           invNetZar.textContent = '$' + formatCurrency(state.netUsd) + ' USD';
           if (invStep1) invStep1.innerHTML = 'Send exactly <strong class="text-slate-900">R ' + formatZar(state.zarAmount) + ' ZAR</strong> via <strong>M-Pesa</strong> to <strong class="text-slate-900">' + MERCHANT_MPESA_NUMBER + '</strong> (' + MERCHANT_MPESA_NAME + ').';
-          if (invStep2) invStep2.innerHTML = 'Enter Invoice Number <strong class="text-slate-900 font-mono">' + state.invoiceNumber + '</strong> as your reference (or include it with your proof).';
-          if (invStep3) invStep3.innerHTML = 'Once confirmed, <strong class="text-emerald-700">$' + formatCurrency(state.netUsd) + ' USD</strong> will be sent to Skrill account <strong class="text-slate-900">' + state.mpesaPhone + '</strong>.';
+          if (invStep2) invStep2.innerHTML = 'Once confirmed, <strong class="text-emerald-700">$' + formatCurrency(state.netUsd) + ' USD</strong> will be sent to Skrill account <strong class="text-slate-900">' + state.mpesaPhone + '</strong>.';
+          if (invStep3) invStep3.innerHTML = '';
         }
 
         const waUrl = getWhatsAppUrl();
@@ -942,6 +1079,10 @@
         }
         if (sendWhatsappBtn) {
           sendWhatsappBtn.href = waUrl;
+        }
+        const confirmWaLink = document.getElementById('confirm-whatsapp-link');
+        if (confirmWaLink) {
+          confirmWaLink.href = waUrl;
         }
       }
 
@@ -963,6 +1104,8 @@
         state.mpesaPhone = '';
         state.invoiceNumber = '';
         state.invoiceDateStr = '';
+        state.lastInvoiceFile = null;
+        state.lastInvoiceCanvas = null;
         const dlConfirm = document.getElementById('download-confirmation');
         if (dlConfirm) dlConfirm.classList.add('hidden');
 
@@ -1094,11 +1237,28 @@
 
         const confirmBox = document.getElementById('download-confirmation');
         const invNumSpan = document.getElementById('downloaded-inv-number');
+        const confirmWaLink = document.getElementById('confirm-whatsapp-link');
         try {
-          downloadInvoiceJpg();
+          const canvas = downloadInvoiceJpg();
           if (invNumSpan) invNumSpan.textContent = state.invoiceNumber;
+          if (confirmWaLink) confirmWaLink.href = getWhatsAppUrl();
           if (confirmBox) confirmBox.classList.remove('hidden');
-          showToast('Invoice ' + state.invoiceNumber + ' JPG downloaded!');
+
+          canvasToBlob(canvas, 'image/jpeg', 0.92).then(function (blob) {
+            if (!blob) return;
+            const fileName = state.invoiceNumber + '.jpg';
+            const file = new File([blob], fileName, { type: 'image/jpeg' });
+            state.lastInvoiceFile = file;
+            return shareInvoiceFile(file, true);
+          }).then(function (status) {
+            if (status === 'shared') {
+              showToast('Invoice ' + state.invoiceNumber + ' JPG shared!');
+            } else {
+              showToast('Invoice ' + state.invoiceNumber + ' JPG downloaded — ready to send on WhatsApp.');
+            }
+          }).catch(function () {
+            showToast('Invoice ' + state.invoiceNumber + ' JPG downloaded!');
+          });
         } catch (err) {
           showToast('Could not generate JPG invoice — please try again.');
         }
@@ -1356,7 +1516,7 @@
 
         // Payment Instructions Box
         y += 126;
-        const instrH = 224;
+        const instrH = 148;
         ctx.fillStyle = '#f8fafc';
         drawRoundedRect(ctx, M, y, W - M * 2, instrH, 16);
         ctx.fill();
@@ -1372,17 +1532,11 @@
         ctx.font = '500 20px ' + fontBase;
         if (isUsdToZar) {
           ctx.fillText('1. Send exactly $' + formatCurrency(state.usdAmount) + ' USD via Skrill to ' + SKRILL_EMAIL + '.', M + 28, y + 82);
-          ctx.fillText('2. Include Invoice Number ' + state.invoiceNumber + ' in your Skrill payment reference/note.', M + 28, y + 118);
-          ctx.fillText('3. Once confirmed, R ' + formatZar(state.netZar) + ' ZAR will be sent to M-Pesa ' + state.mpesaPhone + '.', M + 28, y + 154);
+          ctx.fillText('2. Once confirmed, R ' + formatZar(state.netZar) + ' ZAR will be sent to M-Pesa ' + state.mpesaPhone + '.', M + 28, y + 118);
         } else {
           ctx.fillText('1. Send exactly R ' + formatZar(state.zarAmount) + ' ZAR via M-Pesa to ' + MERCHANT_MPESA_NUMBER + ' (' + MERCHANT_MPESA_NAME + ').', M + 28, y + 82);
-          ctx.fillText('2. Use Invoice Number ' + state.invoiceNumber + ' as reference or attach with proof.', M + 28, y + 118);
-          ctx.fillText('3. Once confirmed, $' + formatCurrency(state.netUsd) + ' USD will be sent to Skrill ' + state.mpesaPhone + '.', M + 28, y + 154);
+          ctx.fillText('2. Once confirmed, $' + formatCurrency(state.netUsd) + ' USD will be sent to Skrill ' + state.mpesaPhone + '.', M + 28, y + 118);
         }
-
-        ctx.fillStyle = '#047857';
-        ctx.font = '700 20px ' + fontBase;
-        ctx.fillText('4. Send this invoice JPG & proof on WhatsApp: +26659574408', M + 28, y + 194);
 
         // Footer Confirmation
         y += instrH + 54;
@@ -1404,8 +1558,21 @@
         return canvas;
       }
 
+      function canvasToBlob(canvas, mimeType, quality) {
+        return new Promise(function (resolve) {
+          if (canvas && canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              resolve(blob || null);
+            }, mimeType, quality);
+          } else {
+            resolve(null);
+          }
+        });
+      }
+
       function downloadInvoiceJpg() {
         const canvas = renderInvoiceCanvas();
+        state.lastInvoiceCanvas = canvas;
         const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
         const link = document.createElement('a');
         link.href = dataUrl;
@@ -1413,10 +1580,111 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        return canvas;
+      }
+
+      function getWhatsAppMessage() {
+        if (!state.invoiceNumber) {
+          return 'Here is the invoice';
+        }
+        const dirLabel = state.direction === 'usd_to_zar' ? 'Withdraw Skrill' : 'Deposit Skrill';
+        const amountText = state.direction === 'usd_to_zar'
+          ? ('$' + formatCurrency(state.usdAmount) + ' USD → R' + formatCurrency(state.netZar) + ' ZAR')
+          : ('R' + formatCurrency(state.zarAmount) + ' ZAR → $' + formatCurrency(state.netUsd) + ' USD');
+        return 'Invoice ' + state.invoiceNumber + ' (' + dirLabel + ': ' + amountText + '). Here is the invoice JPG.';
       }
 
       function getWhatsAppUrl() {
-        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Here is the invoice');
+        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(getWhatsAppMessage());
+      }
+
+      function shareInvoiceFile(file, silentIfUnsupported) {
+        if (!file || typeof navigator === 'undefined' || !navigator.share || !navigator.canShare) {
+          if (!silentIfUnsupported) {
+            showToast('Direct file sharing is not supported in this browser. Tap Copy Invoice Image or attach the downloaded JPG.');
+          }
+          return Promise.resolve('unsupported');
+        }
+        let canShareFiles = false;
+        try {
+          canShareFiles = navigator.canShare({ files: [file] });
+        } catch (err) {
+          canShareFiles = false;
+        }
+        if (!canShareFiles) {
+          if (!silentIfUnsupported) {
+            showToast('Direct file sharing is not supported in this browser. Tap Copy Invoice Image or attach the downloaded JPG.');
+          }
+          return Promise.resolve('unsupported');
+        }
+        return navigator.share({
+          files: [file],
+          title: 'Invoice ' + state.invoiceNumber,
+          text: getWhatsAppMessage()
+        }).then(function () {
+          return 'shared';
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') {
+            return 'cancelled';
+          }
+          if (!silentIfUnsupported) {
+            showToast('Could not open share menu — tap Copy Invoice Image or attach the downloaded JPG.');
+          }
+          return 'failed';
+        });
+      }
+
+      function ensureInvoiceCanvas() {
+        if (state.lastInvoiceCanvas) return state.lastInvoiceCanvas;
+        const canvas = renderInvoiceCanvas();
+        state.lastInvoiceCanvas = canvas;
+        return canvas;
+      }
+
+      const shareInvoiceBtn = document.getElementById('share-invoice-btn');
+      if (shareInvoiceBtn) {
+        shareInvoiceBtn.addEventListener('click', function () {
+          if (!state.invoiceNumber) return;
+          const filePromise = state.lastInvoiceFile
+            ? Promise.resolve(state.lastInvoiceFile)
+            : canvasToBlob(ensureInvoiceCanvas(), 'image/jpeg', 0.92).then(function (blob) {
+                if (!blob) return null;
+                const file = new File([blob], state.invoiceNumber + '.jpg', { type: 'image/jpeg' });
+                state.lastInvoiceFile = file;
+                return file;
+              });
+          filePromise.then(function (file) {
+            return shareInvoiceFile(file, false);
+          }).then(function (status) {
+            if (status === 'shared') {
+              showToast('Invoice ' + state.invoiceNumber + ' JPG shared!');
+            }
+          });
+        });
+      }
+
+      const copyInvoiceBtn = document.getElementById('copy-invoice-btn');
+      if (copyInvoiceBtn) {
+        copyInvoiceBtn.addEventListener('click', function () {
+          if (!state.invoiceNumber) return;
+          if (typeof navigator === 'undefined' || !navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === 'undefined') {
+            showToast('Image copy is not supported here — please attach the downloaded JPG file.');
+            return;
+          }
+          const canvas = ensureInvoiceCanvas();
+          canvasToBlob(canvas, 'image/png').then(function (pngBlob) {
+            if (!pngBlob) {
+              showToast('Could not copy image — please attach the downloaded JPG file.');
+              return;
+            }
+            const item = new ClipboardItem({ 'image/png': pngBlob });
+            return navigator.clipboard.write([item]).then(function () {
+              showToast('Invoice image copied — paste it directly in WhatsApp!');
+            });
+          }).catch(function () {
+            showToast('Could not copy image — please attach the downloaded JPG file.');
+          });
+        });
       }
 
       // Wire direction toggle buttons
@@ -1428,6 +1696,110 @@
       if (dirZarToUsdBtn) {
         dirZarToUsdBtn.addEventListener('click', function () { setDirection('zar_to_usd'); });
       }
+
+      // Administrator limits modal
+      const openAdminBtn = document.getElementById('open-admin-btn');
+      const closeAdminBtn = document.getElementById('close-admin-btn');
+      const adminModal = document.getElementById('admin-modal');
+      const adminAuthSection = document.getElementById('admin-auth-section');
+      const adminSettingsSection = document.getElementById('admin-settings-section');
+      const adminPasswordInput = document.getElementById('admin-password-input');
+      const adminAuthError = document.getElementById('admin-auth-error');
+      const adminUnlockBtn = document.getElementById('admin-unlock-btn');
+      const adminWithdrawMaxInput = document.getElementById('admin-withdraw-max-input');
+      const adminDepositMaxInput = document.getElementById('admin-deposit-max-input');
+      const adminSettingsError = document.getElementById('admin-settings-error');
+      const adminSaveBtn = document.getElementById('admin-save-btn');
+      const adminResetBtn = document.getElementById('admin-reset-btn');
+
+      function openAdminModal() {
+        if (!adminModal) return;
+        adminAuthSection.classList.remove('hidden');
+        adminSettingsSection.classList.add('hidden');
+        adminPasswordInput.value = '';
+        adminAuthError.classList.add('hidden');
+        adminSettingsError.classList.add('hidden');
+        adminModal.classList.remove('hidden');
+        setTimeout(function () { adminPasswordInput.focus(); }, 50);
+      }
+
+      function closeAdminModal() {
+        if (!adminModal) return;
+        adminModal.classList.add('hidden');
+        adminPasswordInput.value = '';
+        adminAuthError.classList.add('hidden');
+        adminSettingsError.classList.add('hidden');
+      }
+
+      function attemptAdminUnlock() {
+        if (adminPasswordInput.value.trim() === ADMIN_PASSWORD) {
+          adminAuthError.classList.add('hidden');
+          adminAuthSection.classList.add('hidden');
+          adminSettingsSection.classList.remove('hidden');
+          adminWithdrawMaxInput.value = String(getWithdrawMaxUsd());
+          adminDepositMaxInput.value = String(getDepositMaxUsd());
+        } else {
+          adminAuthError.classList.remove('hidden');
+          adminPasswordInput.focus();
+        }
+      }
+
+      function persistLimits(wMax, dMax) {
+        state.withdrawMaxUsd = wMax;
+        state.depositMaxUsd = dMax;
+        try {
+          localStorage.setItem(LIMITS_STORAGE_KEY, JSON.stringify({
+            withdrawMaxUsd: wMax,
+            depositMaxUsd: dMax
+          }));
+        } catch (err) {}
+        updateHeaderLimitsBanner();
+        updateDirectionUI();
+        recalculateQuote();
+      }
+
+      if (openAdminBtn) openAdminBtn.addEventListener('click', openAdminModal);
+      if (closeAdminBtn) closeAdminBtn.addEventListener('click', closeAdminModal);
+      if (adminModal) {
+        adminModal.addEventListener('click', function (e) {
+          if (e.target === adminModal) closeAdminModal();
+        });
+      }
+      if (adminUnlockBtn) adminUnlockBtn.addEventListener('click', attemptAdminUnlock);
+      if (adminPasswordInput) {
+        adminPasswordInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            attemptAdminUnlock();
+          }
+        });
+      }
+      if (adminSaveBtn) {
+        adminSaveBtn.addEventListener('click', function () {
+          const wVal = parseFloat(adminWithdrawMaxInput.value);
+          const dVal = parseFloat(adminDepositMaxInput.value);
+          if (!isFinite(wVal) || wVal < MIN_USD || !isFinite(dVal) || dVal < MIN_USD) {
+            adminSettingsError.textContent = 'Both maximum limits must be at least $' + MIN_USD + ' USD.';
+            adminSettingsError.classList.remove('hidden');
+            return;
+          }
+          adminSettingsError.classList.add('hidden');
+          persistLimits(Math.round(wVal * 100) / 100, Math.round(dVal * 100) / 100);
+          closeAdminModal();
+          showToast('Max limits updated: Withdraw $' + formatUsdLimit(state.withdrawMaxUsd) + ' · Deposit $' + formatUsdLimit(state.depositMaxUsd));
+        });
+      }
+      if (adminResetBtn) {
+        adminResetBtn.addEventListener('click', function () {
+          adminWithdrawMaxInput.value = String(DEFAULT_MAX_USD);
+          adminDepositMaxInput.value = String(DEFAULT_MAX_USD);
+          adminSettingsError.classList.add('hidden');
+        });
+      }
+
+      // Apply persisted limits immediately on load
+      updateHeaderLimitsBanner();
+      updateDirectionUI();
 
       // Initialize icons on load
       if (window.lucide) {
