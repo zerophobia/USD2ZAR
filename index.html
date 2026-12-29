@@ -87,6 +87,15 @@
       </ol>
     </nav>
 
+    <!-- Processing Times Notice -->
+    <div id="processing-times-banner" class="no-print mb-6 rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-3 flex items-start gap-3 text-amber-950 shadow-sm">
+      <i data-lucide="clock" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+      <div class="text-xs sm:text-sm leading-relaxed">
+        <span class="font-bold">Processing Times:</span>
+        Near instant transactions of up to <strong>40 minutes</strong> happen from <strong>16:00 – 21:00</strong>. Beyond this time, transactions may take <strong>up to 4 hours</strong> to be processed.
+      </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast" class="no-print hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
@@ -325,21 +334,17 @@
         <div id="download-confirmation" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2.5">
           <div class="flex items-center gap-2 text-emerald-900 text-sm font-bold">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-            <span>Invoice <span id="downloaded-inv-number" class="font-mono"></span> JPG downloaded!</span>
+            <span id="download-confirmation-title">Invoice <span id="downloaded-inv-number" class="font-mono"></span> JPG downloaded!</span>
           </div>
           <p id="download-confirmation-note" class="text-xs text-emerald-800 leading-relaxed">
-            Tap <strong>Share JPG to WhatsApp</strong> to attach the invoice directly on supported phones, or use <strong>Copy Invoice Image</strong> and paste it in WhatsApp (or attach the downloaded JPG file).
+            Now open <strong>WhatsApp (+266 5957 4408)</strong> and attach the downloaded <strong>JPG invoice image</strong> in the chat. Near instant processing (up to 40 mins) runs <strong>16:00 – 21:00</strong>; outside these hours, processing may take up to <strong>4 hours</strong>.
           </p>
           <div class="flex flex-wrap gap-2">
-            <button id="share-invoice-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
-              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-              <span>Share JPG to WhatsApp</span>
+            <button id="download-invoice-again-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 border border-emerald-300 text-emerald-900 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Download JPG Again</span>
             </button>
-            <button id="copy-invoice-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 border border-emerald-300 text-emerald-900 text-xs font-semibold transition cursor-pointer">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span>Copy Invoice Image</span>
-            </button>
-            <a id="confirm-whatsapp-link" href="https://wa.me/26659574408?text=Here%20is%20the%20invoice" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">
+            <a id="confirm-whatsapp-link" href="https://wa.me/26659574408?text=Here%20is%20the%20invoice" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
               <span>Open WhatsApp (+266 5957 4408)</span>
             </a>
@@ -1239,28 +1244,13 @@
         const invNumSpan = document.getElementById('downloaded-inv-number');
         const confirmWaLink = document.getElementById('confirm-whatsapp-link');
         try {
-          const canvas = downloadInvoiceJpg();
+          downloadInvoiceJpg();
           if (invNumSpan) invNumSpan.textContent = state.invoiceNumber;
           if (confirmWaLink) confirmWaLink.href = getWhatsAppUrl();
           if (confirmBox) confirmBox.classList.remove('hidden');
-
-          canvasToBlob(canvas, 'image/jpeg', 0.92).then(function (blob) {
-            if (!blob) return;
-            const fileName = state.invoiceNumber + '.jpg';
-            const file = new File([blob], fileName, { type: 'image/jpeg' });
-            state.lastInvoiceFile = file;
-            return shareInvoiceFile(file, true);
-          }).then(function (status) {
-            if (status === 'shared') {
-              showToast('Invoice ' + state.invoiceNumber + ' JPG shared!');
-            } else {
-              showToast('Invoice ' + state.invoiceNumber + ' JPG downloaded — ready to send on WhatsApp.');
-            }
-          }).catch(function () {
-            showToast('Invoice ' + state.invoiceNumber + ' JPG downloaded!');
-          });
+          showToast('Invoice ' + state.invoiceNumber + ' JPG downloaded — attach it in WhatsApp!');
         } catch (err) {
-          showToast('Could not generate JPG invoice — please try again.');
+          showToast('Could not download JPG invoice — please try again.');
         }
       });
 
@@ -1289,7 +1279,7 @@
       function renderInvoiceCanvas() {
         const isUsdToZar = state.direction === 'usd_to_zar';
         const W = 1200;
-        const H = 1360;
+        const H = 1400;
         const M = 72;
         const canvas = document.createElement('canvas');
         canvas.width = W;
@@ -1516,7 +1506,7 @@
 
         // Payment Instructions Box
         y += 126;
-        const instrH = 148;
+        const instrH = 186;
         ctx.fillStyle = '#f8fafc';
         drawRoundedRect(ctx, M, y, W - M * 2, instrH, 16);
         ctx.fill();
@@ -1537,6 +1527,7 @@
           ctx.fillText('1. Send exactly R ' + formatZar(state.zarAmount) + ' ZAR via M-Pesa to ' + MERCHANT_MPESA_NUMBER + ' (' + MERCHANT_MPESA_NAME + ').', M + 28, y + 82);
           ctx.fillText('2. Once confirmed, $' + formatCurrency(state.netUsd) + ' USD will be sent to Skrill ' + state.mpesaPhone + '.', M + 28, y + 118);
         }
+        ctx.fillText('3. Processing: Near instant (up to 40 mins) from 16:00–21:00. Beyond this time: up to 4 hours.', M + 28, y + 154);
 
         // Footer Confirmation
         y += instrH + 54;
@@ -1570,19 +1561,6 @@
         });
       }
 
-      function downloadInvoiceJpg() {
-        const canvas = renderInvoiceCanvas();
-        state.lastInvoiceCanvas = canvas;
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-        const link = document.createElement('a');
-        link.href = dataUrl;
-        link.download = state.invoiceNumber + '.jpg';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        return canvas;
-      }
-
       function getWhatsAppMessage() {
         if (!state.invoiceNumber) {
           return 'Here is the invoice';
@@ -1598,42 +1576,6 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(getWhatsAppMessage());
       }
 
-      function shareInvoiceFile(file, silentIfUnsupported) {
-        if (!file || typeof navigator === 'undefined' || !navigator.share || !navigator.canShare) {
-          if (!silentIfUnsupported) {
-            showToast('Direct file sharing is not supported in this browser. Tap Copy Invoice Image or attach the downloaded JPG.');
-          }
-          return Promise.resolve('unsupported');
-        }
-        let canShareFiles = false;
-        try {
-          canShareFiles = navigator.canShare({ files: [file] });
-        } catch (err) {
-          canShareFiles = false;
-        }
-        if (!canShareFiles) {
-          if (!silentIfUnsupported) {
-            showToast('Direct file sharing is not supported in this browser. Tap Copy Invoice Image or attach the downloaded JPG.');
-          }
-          return Promise.resolve('unsupported');
-        }
-        return navigator.share({
-          files: [file],
-          title: 'Invoice ' + state.invoiceNumber,
-          text: getWhatsAppMessage()
-        }).then(function () {
-          return 'shared';
-        }).catch(function (err) {
-          if (err && err.name === 'AbortError') {
-            return 'cancelled';
-          }
-          if (!silentIfUnsupported) {
-            showToast('Could not open share menu — tap Copy Invoice Image or attach the downloaded JPG.');
-          }
-          return 'failed';
-        });
-      }
-
       function ensureInvoiceCanvas() {
         if (state.lastInvoiceCanvas) return state.lastInvoiceCanvas;
         const canvas = renderInvoiceCanvas();
@@ -1641,49 +1583,36 @@
         return canvas;
       }
 
-      const shareInvoiceBtn = document.getElementById('share-invoice-btn');
-      if (shareInvoiceBtn) {
-        shareInvoiceBtn.addEventListener('click', function () {
-          if (!state.invoiceNumber) return;
-          const filePromise = state.lastInvoiceFile
-            ? Promise.resolve(state.lastInvoiceFile)
-            : canvasToBlob(ensureInvoiceCanvas(), 'image/jpeg', 0.92).then(function (blob) {
-                if (!blob) return null;
-                const file = new File([blob], state.invoiceNumber + '.jpg', { type: 'image/jpeg' });
-                state.lastInvoiceFile = file;
-                return file;
-              });
-          filePromise.then(function (file) {
-            return shareInvoiceFile(file, false);
-          }).then(function (status) {
-            if (status === 'shared') {
-              showToast('Invoice ' + state.invoiceNumber + ' JPG shared!');
-            }
-          });
-        });
+      function downloadInvoiceJpg() {
+        const canvas = renderInvoiceCanvas();
+        state.lastInvoiceCanvas = canvas;
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = state.invoiceNumber + '.jpg';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        return canvas;
       }
 
-      const copyInvoiceBtn = document.getElementById('copy-invoice-btn');
-      if (copyInvoiceBtn) {
-        copyInvoiceBtn.addEventListener('click', function () {
+      const downloadInvoiceAgainBtn = document.getElementById('download-invoice-again-btn');
+      if (downloadInvoiceAgainBtn) {
+        downloadInvoiceAgainBtn.addEventListener('click', function () {
           if (!state.invoiceNumber) return;
-          if (typeof navigator === 'undefined' || !navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === 'undefined') {
-            showToast('Image copy is not supported here — please attach the downloaded JPG file.');
-            return;
+          try {
+            const canvas = ensureInvoiceCanvas();
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = state.invoiceNumber + '.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Invoice ' + state.invoiceNumber + ' JPG downloaded!');
+          } catch (err) {
+            showToast('Could not download JPG invoice — please try again.');
           }
-          const canvas = ensureInvoiceCanvas();
-          canvasToBlob(canvas, 'image/png').then(function (pngBlob) {
-            if (!pngBlob) {
-              showToast('Could not copy image — please attach the downloaded JPG file.');
-              return;
-            }
-            const item = new ClipboardItem({ 'image/png': pngBlob });
-            return navigator.clipboard.write([item]).then(function () {
-              showToast('Invoice image copied — paste it directly in WhatsApp!');
-            });
-          }).catch(function () {
-            showToast('Could not copy image — please attach the downloaded JPG file.');
-          });
         });
       }
 
